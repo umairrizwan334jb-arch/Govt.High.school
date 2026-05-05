@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government High School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:Poppins;
+  background:#f5f6fa;
+  scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav {
+  background:#0a3d62;
+  color:white;
+  padding:15px;
+  position:sticky;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+}
+nav a {
+  color:white;
+  margin:10px;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero {
+  background:url('YOUR_IMAGE_2.jpg') center/cover;
+  height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+.hero h1 {
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:10px;
+}
+
+/* SECTION */
+section {
+  padding:50px 20px;
+  text-align:center;
+}
+
+/* CARD */
+.card {
+  background:white;
+  padding:20px;
+  margin:20px auto;
+  border-radius:10px;
+  width:90%;
+  max-width:600px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.card:hover {
+  transform:translateY(-8px);
+}
+
+/* FORM */
+input, textarea {
+  width:90%;
+  padding:10px;
+  margin:10px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+/* BUTTON */
+.btn {
+  background:#0a3d62;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  padding:15px;
+  border-radius:50%;
+  color:white;
+  font-size:20px;
+  text-decoration:none;
+}
+
+/* IMAGE */
+img {
+  width:90%;
+  border-radius:10px;
+}
+
+/* ANIMATION */
+.fade {
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.fade.show {
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <b>Govt High School</b>
+  <div>
+    <a href="#about">About</a>
+    <a href="#admission">Admission</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Empowering Students for a Brighter Future</h1>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+  <div class="card">
+    <h2>About School</h2>
+    <p>
+      Government High School is committed to providing quality education, discipline, and strong moral values.
+      We prepare students not only for exams but for real-life success.
+    </p>
+    <img src="YOUR_IMAGE_3.jpg">
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="fade">
+  <div class="card">
+    <h2>Admission Form</h2>
+    <form onsubmit="sendWhatsApp(event)">
+      <input id="name" placeholder="Student Name" required><br>
+      <input id="father" placeholder="Father Name" required><br>
+      <input id="class" placeholder="Class" required><br>
+      <input id="phone" placeholder="Phone Number" required><br>
+      <textarea id="address" placeholder="Address"></textarea><br>
+      <button class="btn">Send Application</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+  <div class="card">
+    <h2>Contact</h2>
+
+    <a class="btn" href="https://wa.me/923007665388" target="_blank">
+      Chat Vice Principal
+    </a>
+
+    <br><br>
+
+    <a class="btn" href="https://maps.app.goo.gl/LeWnVt6gvWnBJ3Lp9" target="_blank">
+      📍 View Location
+    </a>
+
+    <br><br>
+
+    <iframe src="https://maps.google.com/maps?q=https://maps.app.goo.gl/LeWnVt6gvWnBJ3Lp9&output=embed"
+    width="90%" height="250"></iframe>
+  </div>
+</section>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp" href="https://wa.me/923007665388">💬</a>
+
+<script>
+
+/* WHATSAPP FORM SEND */
+function sendWhatsApp(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let father = document.getElementById("father").value;
+  let classs = document.getElementById("class").value;
+  let phone = document.getElementById("phone").value;
+  let address = document.getElementById("address").value;
+
+  let message = `New Admission Form:%0A
+School: Government High School%0A
+Name: ${name}%0A
+Father: ${father}%0A
+Class: ${classs}%0A
+Phone: ${phone}%0A
+Address: ${address}`;
+
+  window.open(`https://wa.me/923007665388?text=${message}`, '_blank');
+}
+
+/* SCROLL ANIMATION */
+window.addEventListener("scroll", function() {
+  let elements = document.querySelectorAll(".fade");
+  elements.forEach(el => {
+    let position = el.getBoundingClientRect().top;
+    if(position < window.innerHeight - 100) {
+      el.classList.add("show");
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
